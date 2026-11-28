@@ -1,0 +1,252 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").ShowRibbon(false).ShowFormulaBar(false).Sheets(sheet =>
+   {
+       sheet.Name("Monthly Budget").SelectedRange("D13").Rows(row =>
+       {
+           row.Cells(cell =>
+           {
+               cell.Value("Category").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+               cell.Value("Planned cost").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+               cell.Value("Actual cost").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+               cell.Value("Difference").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Food").Add();
+               cell.Value("7000").Format("$#,##0.00").Add();
+               cell.Value("8120").Format("$#,##0.00").Add();
+               cell.Formula("=B2-C2").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Loan").Add();
+               cell.Value("1500").Format("$#,##0.00").Add();
+               cell.Value("1500").Format("$#,##0.00").Add();
+               cell.Formula("=B3-C3").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Medical").Add();
+               cell.Value("300").Format("$#,##0.00").Add();
+               cell.Value("0").Format("$#,##0.00").Add();
+               cell.Formula("=B4-C4").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Clothing").Add();
+               cell.Value("400").Format("$#,##0.00").Add();
+               cell.Value("140").Format("$#,##0.00").Add();
+               cell.Formula("=B5-C5").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Education").Add();
+               cell.Value("900").Format("$#,##0.00").Add();
+               cell.Value("750").Format("$#,##0.00").Add();
+               cell.Formula("=B6-C6").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Insurance").Add();
+               cell.Value("30").Format("$#,##0.00").Add();
+               cell.Value("30").Format("$#,##0.00").Add();
+               cell.Formula("=B7-C7").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Utilities").Add();
+               cell.Value("130").Format("$#,##0.00").Add();
+               cell.Value("160").Format("$#,##0.00").Add();
+               cell.Formula("=B8-C8").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Enterainment").Add();
+               cell.Value("500").Format("$#,##0.00").Add();
+               cell.Value("730").Format("$#,##0.00").Add();
+               cell.Formula("=B9-C9").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Maintainance").Add();
+               cell.Value("50").Format("$#,##0.00").Add();
+               cell.Value("70").Format("$#,##0.00").Add();
+               cell.Formula("=B10-C10").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Transportation").Add();
+               cell.Value("250").Format("$#,##0.00").Add();
+               cell.Value("400").Format("$#,##0.00").Add();
+               cell.Formula("=B11-C11").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Value("Gifts/Donations").Add();
+               cell.Value("0").Format("$#,##0.00").Add();
+               cell.Value("100").Format("$#,##0.00").Add();
+               cell.Formula("=B12-C12").Format("$#,##0.00").Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Index(2).Value("Total Difference:").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Right }).Add();
+               cell.Formula("=D2-D12").Format("$#,##0.00").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+           }).Add();
+       }).Columns(column =>
+       {
+           column.Width(110).Add();
+           column.Width(115).Add();
+           column.Width(110).Add();
+           column.Width(100).Add();
+       }).Add();
+   }).Render()
+    </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Cell Data Binding demo. Bind values, formats, and styles to individual cells using Excel-like cell-level mapping in Syncfusion's spreadsheet editor."/>
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Cell Data Binding Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like cell data binding with individual cell mapping, formatting, and value control.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/celldatabinding",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Cell Data Binding - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/celldatabinding",
+      "description": "Online demo illustrating Excel-like cell-level data binding in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Cell Data Binding"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample illustrates a monthly budget for a home using planned versus actual costs with cell data binding feature.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            The <code>Spreadsheet</code> component supports data binding for individual cells in a sheet. You can set value,
+            styles and format to a cell using following properties.
+        </p>
+        <p>
+            <ul>
+                <li><code>index</code> - Specify index for a cell.</li>
+                <li><code>value</code> - Specify cell value.</li>
+                <li><code>style</code> - Specify style for the cell.</li>
+                <li><code>format</code> - Apply number formatting for the cell.</li>
+            </ul>
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li>
+                <strong>Cell data binding</strong> - Bind data directly to individual worksheet cells for precise spreadsheet creation and customization.
+            </li>
+            <li>
+                <strong>Value assignment</strong> - Populate cells with text, numbers, formulas, and other spreadsheet content.
+            </li>
+            <li>
+                <strong>Cell styling</strong> - Apply visual formatting such as fonts, colors, alignment, and borders to enhance readability.
+            </li>
+            <li>
+                <strong>Spreadsheet customization</strong> - Configure cell appearance and content programmatically to build tailored worksheet layouts.
+            </li>
+        </ul>
+        <p>
+            Learn how to bind values, styles, and number formats to individual cells, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/data-binding">Data Binding</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/data-binding#cell-data-binding">Cell Data Binding</a></li>
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+        }
+@*custom code start*@
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+@*custom code end*@
+
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Cell Data Binding - Excel-like Cell Mapping Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Cell Data Binding Demo</h1>
+                }

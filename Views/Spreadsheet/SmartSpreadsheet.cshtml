@@ -1,0 +1,334 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@{
+    var requestUrl = "Enter your AI SERVICE URL" + "/api/AIAssist/Chat";
+    /* custom code start */
+    requestUrl = "https://document.syncfusion.com/web-services/ej2-documents-ai-service/api/AIAssist/Chat";
+    /* custom code end */
+}
+@section ControlsSection{
+    <div class="control-section">
+        <div id="spreadsheet-maincontent" style="height: 100%">
+            @Html.EJS().Spreadsheet("spreadsheet").ShowRibbon(true).ShowFormulaBar(true).AllowEditing(true).Created("createdHandler").PromptRequest("onPromptRequestHandler").EnableAIAssist(true).OpenUrl("SmartSpreadsheetOpen").SaveUrl("SmartSpreadsheetSave").AIAssistSettings(new SpreadsheetAIAssistSettings {
+                RequestUrl = requestUrl,
+                Placeholder = "Ask the AI about this sheet.",
+                PromptSuggestions = new string[] {
+                    "Analyze this dataset and summarize",
+                    "Highlight important values in this sheet",
+                    "Format this sheet for better readability"
+                    }
+            }).Sheets(sheet =>
+            {
+                sheet.Name("Gross Pay").SelectedRange("A1").Ranges(ranges =>
+                {
+                    ranges.DataSource(ViewData["SmartSpreadsheetData"]).StartCell("A4").ShowFieldAsHeader(false).Add();
+                }).Rows(row =>
+                {
+                    row.Height(55).Cells(cell =>
+                    {
+                        cell.Value("Gross Pay Calculation").Style(new SpreadsheetCellStyle() { FontSize = "20pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, BackgroundColor = "#B3FFB3", VerticalAlign = VerticalAlign.Middle }).Add();
+                    }).Add();
+                    row.Height(35).Add();
+                    row.Height(35).Cells(cell =>
+                    {
+                        cell.Value("Employee ID").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Employee Name").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Date").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Weekday").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Time In").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Time Out").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Hours Worked").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Basic Salary (30/hour)").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                        cell.Value("Gross Pay With Overtime(15/hour)").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                    }).Add();
+                    row.Index(13).Cells(cell =>
+                    {
+                        cell.Index(7).Value("Total Gross").Style(new SpreadsheetCellStyle() { Border = "1px solid #A6A6A6", TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle, FontWeight = FontWeight.Bold }).Add();
+                        cell.Formula("=SUM(I4:I13)").Format("$#,##0.00").Style(new SpreadsheetCellStyle() { Border = "1px solid #A6A6A6", TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle, FontWeight = FontWeight.Bold }).Add();
+                    }).Add();
+                }).Columns(column =>
+                {
+                    column.Width(88).Add();
+                    column.Width(120).Add();
+                    column.Width(106).Add();
+                    column.Width(98).Add();
+                    column.Width(110).Add();
+                    column.Width(110).Add();
+                    column.Width(110).Add();
+                    column.Width(98).Add();
+                    column.Width(130).Add();
+                }).Add();
+            }).Render()
+        </div>
+    </div>
+}
+
+@section Meta{
+    <meta name="description" content="This demo showcases the AI Assist integration in Spreadsheet ASP.NET MVC sample, enabling users to interact with their data more efficiently. Users can perform a wide range of spreadsheet operations-such as formatting data, generating insights, creating charts, sorting & filtering, and summarizing using simple prompts."/>
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC AI Smart Spreadsheet Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "AI-powered ASP.NET MVC Spreadsheet demo that analyzes data, generates Excel-like formulas, and validates calculations using Syncfusion's Smart Spreadsheet.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/smartspreadsheet",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC AI Smart Spreadsheet - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/smartspreadsheet",
+      "description": "Online demo showcasing AI-powered spreadsheet analysis, formula generation, and validation in ASP.NET MVC.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "AI Smart Spreadsheet"
+        }
+      ]
+    }
+    </script>
+}
+
+@section ActionDescription{
+    <div id="action-description">
+        <p>This demo showcases the AI Assist integration in ASP.NET MVC Spreadsheet sample, enabling users to interact with their data more efficiently. Users can perform a wide range of spreadsheet operations-such as formatting data, generating insights, creating charts, sorting & filtering, and summarizing using simple prompts.</p>
+    </div>
+}
+
+@section Description{
+    <div id="description">
+        <p>This sample demonstrates the <strong>Built-in AI Assist</strong> functionality in the Spreadsheet component, enabling users to perform a wide range of spreadsheet tasks seamlessly.</p>
+        <p>
+            The AI Assist capability includes chat-based interaction with prompt suggestions and support for a resizable layout. All actions triggered through AI are executed directly in the spreadsheet with undo/redo support, providing a seamless and intuitive user experience.
+        </p>
+        <p><strong>How AI Assist Works</strong></p>
+        <ul>
+            <li>
+                When a user submits a prompt in the AI Assist panel, the request is sent to the AI service, where the prompt is processed to interpret the user's intent and determine the required operation (such as editing, formatting, reporting, or data analysis).
+            </li>
+            <li>
+                Based on the interpreted actions, the system sends the action-specific data along with the current spreadsheet context to the AI service to generate relevant, executable commands.
+            </li>
+            <li>
+                The AI service processes this information and returns structured commands, which are then executed directly in the spreadsheet (such as updating cells, applying styles, inserting charts, or reorganizing data).
+            </li>
+            <li>
+                Changes are immediately reflected in the Spreadsheet UI, and a confirmation is displayed in the AI Assist panel.
+            </li>
+        </ul>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li>
+                <strong>AI-powered assistance:</strong>  Perform spreadsheet operations using prompt-based interactions.
+            </li>
+            <li>
+                <strong>Natural language prompts:</strong>  Execute spreadsheet tasks through conversational commands without manual configuration.
+            </li>
+            <li>
+                <strong>Data analysis:</strong> Generate insights, summaries, and analytical results from spreadsheet data.
+            </li>
+            <li>
+                <strong>Spreadsheet automation:</strong> Automate editing, formatting, and workbook operations using AI-generated actions.
+            </li>
+            <li>
+                <strong>Navigation:</strong> Perform sorting, filtering, and find & replace operations.
+            </li>
+            <li>
+                <strong>Visualization:</strong> Insert charts with multiple types, themes, titles, and sizing options.
+            </li>
+        </ul>
+        <p>AI Assist can be enabled by injecting the <strong>AIAssist</strong> module into the Spreadsheet using the <strong>Inject</strong> method 
+                and setting the <code>enableAIAssist</code> property to <strong>true</strong>.</p>
+            <p>Configure AI Assist behaviors using the <code>aiAssistSettings</code> property:</p>
+        <ul>
+            <li><strong>requestUrl</strong> - Endpoint for your AI service.</li>
+            <li><strong>placeholder</strong> - Placeholder text for the input area.</li>
+            <li><strong>promptSuggestions</strong> - Predefined prompts to guide user interaction.</li>
+        </ul>
+        <p>
+            Learn how to enable and configure the built-in AI Assist feature to perform spreadsheet tasks via prompts, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/ai-assist">AI Assist</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/ai-assist/ai-service/using-web-api">Web API Server Setup</a></li>
+
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+}
+
+<script>
+    var spreadsheet;
+
+    /* custom code start */
+    var visitorId = null;
+    fingerPrint().then(function (id) {
+        visitorId = id;
+    });
+    /* custom code end */
+
+    function createdHandler() {
+        spreadsheet = this;
+        spreadsheet.merge('A1:I2');
+        spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'A1:I13');
+        spreadsheet.cellFormat({ textAlign: 'center', verticalAlign: 'middle' }, 'A3:I13');
+        spreadsheet.cellFormat({ backgroundColor: '#B3FFB3', fontWeight: 'bold' }, 'A3:I3');
+        spreadsheet.numberFormat('$#,##0.00', 'H4:I13');
+        spreadsheet.wrap('H3:I3');
+        spreadsheet.addDataValidation({ type: 'Time', operator: 'LessThan', value1: '9:00:00 AM', ignoreBlank: false }, 'E4:E13');
+        spreadsheet.addDataValidation({ type: 'Time', operator: 'LessThan', value1: '6:00:00 PM', ignoreBlank: false }, 'F4:F13');
+        spreadsheet.addDataValidation({ type: 'WholeNumber', operator: 'LessThan', value1: '10', ignoreBlank: false }, 'G4:G13');
+        spreadsheet.addDataValidation({ type: 'WholeNumber', operator: 'LessThan', value1: '250', ignoreBlank: false }, 'H4:H13');
+        spreadsheet.addDataValidation({ type: 'WholeNumber', operator: 'LessThan', value1: '300', ignoreBlank: false }, 'I4:I13');
+    }
+    /* custom code start */        
+    function sha256(str) {
+        var encoder = new TextEncoder();
+        var data = encoder.encode(str);
+        return crypto.subtle.digest('SHA-256', data).then(function (hashBuffer) {
+            var hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        });
+    }
+
+    function fingerPrint() {
+        try {
+            var canvas = document.createElement('canvas');
+            canvas.width = 600; canvas.height = 300; canvas.style.display = 'none';
+            document.body.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            if (!ctx) { document.body.removeChild(canvas); return Promise.resolve(null); }
+            var size = 24, diamondSize = 28, gap = 4, startX = 30, startY = 30;
+            var blue = '#1A3276', orange = '#F28C00';
+            var colorMap = [['blue', 'blue', 'diamond'], ['blue', 'orange', 'blue'], ['blue', 'blue', 'blue']];
+            var drawSquare = function (x, y, color) { ctx.fillStyle = color; ctx.fillRect(x, y, size, size); };
+            var drawDiamond = function (cx, cy, s, color) {
+                ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(cx, cy - s / 2);
+                ctx.lineTo(cx + s / 2, cy); ctx.lineTo(cx, cy + s / 2); ctx.lineTo(cx - s / 2, cy);
+                ctx.closePath(); ctx.fill();
+            };
+            for (var row = 0; row < 3; row++) {
+                for (var col = 0; col < 3; col++) {
+                    var type = colorMap[row][col];
+                    var x = startX + col * (size + gap);
+                    var y = startY + row * (size + gap);
+                    if (type === 'blue') { drawSquare(x, y, blue); }
+                    else if (type === 'orange') { drawSquare(x, y, orange); }
+                    else if (type === 'diamond') { drawDiamond(x + size / 2, y + size / 2, diamondSize, orange); }
+                }
+            }
+            ctx.font = '20px Arial'; ctx.fillStyle = blue; ctx.textBaseline = 'middle';
+            ctx.fillText('Syncfusion', startX + 3 * (size + gap) + 20, startY + size + gap);
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.fillStyle = 'rgb(255,0,255)'; ctx.beginPath(); ctx.arc(50, 200, 50, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgb(0,255,255)'; ctx.beginPath(); ctx.arc(100, 200, 50, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgb(255,255,0)'; ctx.beginPath(); ctx.arc(75, 250, 50, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgb(255,0,255)'; ctx.beginPath();
+            ctx.arc(200, 200, 75, 0, Math.PI * 2, true);
+            ctx.arc(200, 200, 25, 0, Math.PI * 2, true);
+            ctx.fill('evenodd');
+            return sha256(canvas.toDataURL()).then(function (id) {
+                document.body.removeChild(canvas);
+                return id;
+            }).catch(function () {
+                document.body.removeChild(canvas);
+                return null;
+            });
+        }
+        catch (e) { return Promise.resolve(null); }
+    }
+    /* custom code end */
+
+    function onPromptRequestHandler(args) {
+        // You can handle custom logic, such as adding headers or modifying request data, here.
+        /* custom code start */
+        if (args.requestData) {
+            if (visitorId) {
+                args.requestData.body.visitorId = visitorId;
+            }
+        }
+        /* custom code end */
+    }
+</script>
+@*custom code start*@
+
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+
+    .maincontent {
+        position: relative;
+    }
+</style>
+
+@*custom code end*@
+
+@section Title{
+    <title>ASP.NET MVC AI Smart Spreadsheet - Intelligent Excel-like Demo | Syncfusion </title>
+}
+
+@section Header{
+    <h1 class='sb-sample-text'>ASP.NET MVC AI Smart Spreadsheet Demo</h1>
+}

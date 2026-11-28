@@ -1,0 +1,240 @@
+@using Syncfusion.EJ2
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").OpenUrl("ConditionalFormattingOpen").SaveUrl("ConditionalFormattingSave").Created("createdHandler").Sheets(sheet =>
+   {
+	   sheet.Name("Inventory List").Rows(row =>
+	   {
+		   row.Height(30).Cells(cell =>
+		   {
+			   cell.Index(1).Value("Inventory List").Add();
+		   }).Add();
+		   row.Index(19).Cells(cell =>
+		   {
+			   cell.Index(5).Value("Total Purchase Price").Add();
+		   }).Add();
+		   row.Index(20).Cells(cell =>
+		   {
+			   cell.Index(5).Value("Total Selling Price").Add();
+		   }).Add();
+		   row.Index(21).Cells(cell =>
+		   {
+			   cell.Index(5).Value("Total Profits in 2019").Add();
+		   }).Add();
+		   row.Index(22).Cells(cell =>
+		   {
+			   cell.Index(5).Value("Total Profits in 2020").Add();
+		   }).Add();
+	   }).Ranges(ranges =>
+	   {
+		   ranges.DataSource(ViewData["ConditionalFormattingData"]).StartCell("A2").Add();
+	   }).Columns(column =>
+	   {
+		   column.Width(100).Add();
+		   column.Width(158).Add();
+		   column.Width(72).Add();
+		   column.Width(113).Add();
+		   column.Width(113).Add();
+		   column.Width(77).Add();
+		   column.Width(97).Add();
+		   column.Width(73).Add();
+	   }).Add();
+   }).Render()
+    </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Conditional Formatting demo. Apply Excel-like visual rules such as data bars, color scales, icon sets, and highlights using Syncfusion's spreadsheet editor."/>
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Conditional Formatting Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like conditional formatting with data bars, color scales, icon sets, and visual highlight rules.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/conditionalformatting",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Conditional Formatting - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/conditionalformatting",
+      "description": "Online demo illustrating Excel-like conditional formatting rules such as data bars, color scales, and icon sets in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Conditional Formatting"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates about the conditional formatting features like highlight cell rules, data bars, color scales, icon sets, and formula based conditional formatting by using the inventory list details.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            This feature allows you to format a cell or range of cells based on the conditions applied. You can enable or disable conditional formats by using the <code>allowConditionalFormat</code> property.
+        </p>
+        <p>
+            In this sample, we have applied conditional formatting color scales in Quantity column, data bars in Purchase price and selling price column, highlight cell rules in last updated column, rating icon 
+            sets applied in rating column, and formula-based conditional formatting in the rating column by using the <code>conditionalFormat</code> method and <code>conditionalFormats</code> property in sheets model.
+        </p>
+		<p>
+			In the Profit column, we have applied conditional formatting custom format. Using the support you can set cell styles like color, background color, font style, font weight and underline etc.
+		</p>
+        <p>
+            This sample also demonstrates the Text Overflow feature. The profit calculations in cell `F20:F23` contain lengthy text that extends across adjacent empty cells, 
+            showcasing text overflow behavior and improving content visibility without requiring column resizing.
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li>
+                <strong>Conditional formatting</strong> - Automatically apply visual formatting to cells and ranges based on predefined rules and data conditions.
+            </li>
+            <li>
+                <strong>Highlight cell rules</strong> - Identify important values using conditions such as greater than, less than, between, duplicates, unique values, and text-based criteria.
+            </li>
+            <li>
+                <strong>Data bars</strong> -  Display in-cell data bars to visually compare numeric values and identify trends across a range.
+            </li>
+            <li>
+                <strong>Color scales</strong> -  Use two-color and three-color gradients to highlight value distributions and emphasize data patterns.
+            </li>
+            <li>
+                <strong>Icon sets</strong> - Represent data states and performance indicators using visual icons such as arrows, ratings, symbols, and traffic lights.
+            <li>
+                <strong>Custom formatting styles</strong> - Apply customized font, color, background, and text styling based on conditional formatting rules.
+            </li>
+            <li>
+                <strong>Dynamic data visualization</strong> - Improve data analysis and decision-making by automatically updating formatting when worksheet values change.
+            </li>
+            <li>
+                <strong>Formula-based conditional formatting</strong> - Use custom formulas to apply formatting when specified conditions evaluate to TRUE.
+            </li>
+            <li>
+                <strong>Text Overflow</strong> - Display long text across adjacent empty cells without truncation.
+            </li>
+        </ul>
+        <p>
+            Learn how to apply conditional formatting rules such as highlight cell rules, data bars, color scales, icon sets, and formula-based conditional formatting as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#conditional-formatting">Conditional Formatting</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#color-scales">Color Scales</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#data-bars">Data Bars</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#icon-sets">Icon Sets</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#text-and-cell-formattingtext-overflow">Text Overflow</a></li>
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+}
+
+<script>
+    function createdHandler() {
+        var excelObj = this;
+		excelObj.merge('A1:H1');
+        excelObj.cellFormat({ fontWeight: 'bold', textAlign: 'center' }, 'A2:H2');
+        excelObj.cellFormat({ fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle', fontSize: '13pt' }, 'A1:H1');
+		excelObj.numberFormat('$#,##0.00', 'D3:F18');
+        excelObj.numberFormat('m/d/yyyy', 'G3:G18');
+        excelObj.conditionalFormat({ type: 'BlueDataBar', range: 'D3:D18' });
+		excelObj.conditionalFormat({ type: 'GreenDataBar', range: 'E3:E18' });
+        excelObj.conditionalFormat({ type: 'ThreeStars', range: 'H3:H18' });
+		excelObj.conditionalFormat({ type: 'LessThan', value: '8-8-2019', range: 'G3:G18' });
+		excelObj.conditionalFormat({ type: 'GYRColorScale', range: 'C3:C18' });
+		excelObj.conditionalFormat({ type: "Top10Items", value: '1', format: { style: { color: '#ffffff', backgroundColor: '#009999',
+            fontWeight: 'bold' } }, range: 'F3:F18' });
+		excelObj.conditionalFormat({ type: "Bottom10Items", value: '1', format: { style: { color: '#ffffff', backgroundColor: '#c68d53',
+            fontWeight: 'bold' } }, range: 'F3:F18' });
+        excelObj.conditionalFormat({ type: "Formula", value: '=H3>=4.5', cFColor: 'GreenFT', range: 'H3:H18' });
+        // Text overflow
+        excelObj.cellFormat({ fontWeight: 'bold' }, 'F20:H23');
+        excelObj.updateCell({ formula: '=SUM(D3:D18)' }, 'H20');
+        excelObj.updateCell({ formula: '=SUM(E3:E18)' }, 'H21');
+        excelObj.updateCell({ formula: '=SUMIFS(F3:F18,G3:G18,">="&DATE(2019,1,1),G3:G18,"<"&DATE(2020,1,1))' }, 'H22');
+        excelObj.updateCell({ formula: '=SUMIFS(F3:F18,G3:G18,">="&DATE(2020,1,1),G3:G18,"<"&DATE(2021,1,1))' }, 'H23');
+        excelObj.numberFormat('$#,##0.00', 'H20:H23');
+    }
+</script>
+
+@*custom code start*@
+
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+
+@*custom code end*@
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Conditional Formatting - Excel-like Visual Rules Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Conditional Formatting Demo</h1>
+                }

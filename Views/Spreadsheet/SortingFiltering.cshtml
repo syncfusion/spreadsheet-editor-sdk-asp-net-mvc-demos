@@ -1,0 +1,187 @@
+@using Syncfusion.EJ2
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").OpenUrl("FilterOpen").SaveUrl("FilterSave").Created("createdHandler").Sheets(sheet =>
+   {
+       sheet.Name("Employee Details").Ranges(ranges =>
+            {
+           ranges.DataSource(ViewData["FilteringData"]).ShowFieldAsHeader(true).Add();
+           }).Columns(column =>
+       {
+           column.Width(110).Add();
+           column.Width(142).Add();
+           column.Width(80).Add();
+           column.Width(137).Add();
+           column.Width(122).Add();
+           column.Width(92).Add();
+           column.Width(124).Add();
+       }).Add();
+   }).Render()
+    </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Sorting and Filtering demo. Sort and filter Excel-like data dynamically using built-in spreadsheet APIs in Syncfusion's editor."/>
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Sorting and Filtering Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like sorting and filtering features for organizing and refining large datasets.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/sortingfiltering",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Sorting & Filtering - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/sortingfiltering",
+      "description": "Online demo illustrating Excel-like sorting and filtering capabilities in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Sorting & Filtering"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates sorting and filtering feature using employee details.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            In this demo, sorting is applied to B(Employee Name) column in ascending order using <code>sort</code> method.
+            The sort order can be specified in <code>order</code> property with following values `Ascending` or `Descending` and its
+            default value is `Ascending`.
+
+        The sorted data is filtered with value 'Services' in `D` column using <code>
+            <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/#applyfilter" aria-label="applyFilter">applyFilter<span class="sr-only">opens in a new tab</span></a>
+            </code> method in call back function of <code>
+                <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/#sort" aria-label="sort">sort<span class="sr-only">opens in a new tab</span></a>
+                </code> method.
+    </p>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li>
+            <strong>Sorting</strong> - Sort worksheet data in ascending or descending order through the user interface or programmatically using the sort method.
+        </li>
+        <li>
+            <strong>Multi-column sorting</strong> -Sort data using multiple columns with configurable sort criteria, custom sort dialogs, and independent sort orders for each column.
+        </li>
+        <li>
+            <strong>Custom sort</strong> - Configure header detection, case-sensitive sorting, and custom sort comparer functions to meet specialized business requirements.
+        </li>
+        <li>
+            <strong>Filtering </strong> - Filter worksheet data using value-based criteria, multiple predicates, selected cell values, keyboard shortcuts, or programmatic APIs.iple columns with configurable sort criteria, custom sort dialogs, and independent sort orders for each column.
+        </li>
+        <li>
+            <strong>Filter management</strong> -  Clear, reapply, and manage filters at the worksheet or individual column level through the ribbon, context menu, or API methods.
+        </li>
+    </ul>
+    <p>
+        Learn how to sort data by column and filter records by value, as demonstrated in this sample.
+    </p>
+    <p><strong>Documentation Links</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/sort">Sorting</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/sort#custom-sort-dialog">Custom sort</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/filter">Filtering</a></li>
+    </ul>
+    <p><strong>More Resource</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+    </ul>
+    </div>
+}
+
+<script>
+    function createdHandler() {
+        var excelObj = this;
+        excelObj.cellFormat({ textAlign: 'center', fontWeight: 'bold' }, 'A1:G1');
+        // Sorted B(Employee Name field) column in ascending order
+        excelObj.sort({ sortDescriptors: { field: 'B' } }, 'A2:G51').then(function () {
+            // Filtered D(Department  field) column with value 'Services'
+            excelObj.applyFilter([{ field: 'D', operator: 'equal', value: 'Services' }], 'A1:G51');
+        });
+        excelObj.numberFormat('m/d/yyyy', 'E2:E51');
+        excelObj.numberFormat('$#,##0.00', 'F2:F51');
+    }
+</script>
+
+@*custom code start*@
+
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+
+@*custom code end*@
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Sorting & Filtering - Excel-like Data Controls Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Sorting & Filtering Demo</h1>
+                }

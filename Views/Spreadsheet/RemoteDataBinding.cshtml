@@ -1,0 +1,203 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+       @Html.EJS().Spreadsheet("spreadsheet").OpenUrl("RemoteDataOpen").SaveUrl("RemoteDataSave").Created("createdEvent").Sheets(sheet =>
+  {
+      sheet.Name("Shipment Details").Ranges(ranges =>
+      {
+        ranges.ShowFieldAsHeader(false).StartCell("A2").Query("new ej.data.Query().from('Orders').take(200)").DataSource(dataManger =>
+        {
+            dataManger.Url("https://services.odata.org/V4/Northwind/Northwind.svc").CrossDomain(true).Adaptor("ODataV4Adaptor");
+        }).FieldsOrder((string[])ViewData["FieldsOrder"]).Add();
+      }).Rows(row =>
+      {
+          row.Cells(cell =>
+          {
+              cell.Value("Order ID").Add();
+              cell.Value("Customer Name").Add();
+              cell.Value("Freight").Add();
+              cell.Value("Ship Name").Add();
+              cell.Value("Ship City").Add();
+              cell.Value("Ship Country").Add();
+          }).Add();
+      }).Columns(column =>
+      {
+          column.Width(100).Add();
+          column.Width(130).Add();
+          column.Width(100).Add();
+          column.Width(220).Add();
+          column.Width(150).Add();
+          column.Width(180).Add();
+      }).Add();
+  }).Render()
+    </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Remote Data Binding demo. 
+                    Bind live data from OData services and remote APIs using DataManager in Syncfusion's spreadsheet editor."/>
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Remote Data Binding Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like remote data binding using OData services and DataManager integration.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/remotedatabinding",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Remote Data Binding - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/remotedatabinding",
+      "description": "Online demo illustrating Excel-like remote data binding with OData and REST services in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Remote Data Binding"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates data binding to the <code>Spreadsheet</code> component with a remote service
+            using <code>DataManager</code>.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            The <code>Spreadsheet</code> supports data binding. The <code>dataSource</code> property can be assigned with
+            the instance of <code>DataManager</code> to bind remote data.
+        </p>
+        <p>
+            DataManager, which will act as an interface between the service endpoint and the Spreadsheet, requires the
+            following minimum configuration to interact with the service endpoint properly:
+            <ul>
+                <li><code>DataManager > url</code> : Defines the service endpoint to fetch data.</li>
+                <li>
+                    <code>DataManager > adaptor</code> : Defines the adaptor option. By default, <code>ODataAdaptor</code>
+                    is used for remote binding.
+                </li>
+            </ul>
+        </p>
+        <p>
+            Adaptor is responsible for processing the response from the service endpoint and the request to it. The
+            <code>syncfusion/ej2-data</code> package provides some predefined adaptors that are designed to interact
+            with service endpoints. They are:
+        </p>
+        <ul>
+            <li><code>UrlAdaptor</code> : Use this to interact with any remote services. This is the base adaptor for
+                all remote-based adaptors. </li>
+            <li><code>ODataAdaptor</code> : Use this to interact with OData endpoints.</li>
+            <li><code>ODataV4Adaptor</code> : Use this to interact with OData V4 endpoints.</li>
+            <li><code>WebApiAdaptor</code> : Use this to interact with Web API created under OData standards.</li>
+            <li><code>WebMethodAdaptor</code> : Use this to interact with web methods.</li>
+        </ul>
+        <p>
+            In this demo, remote data is bound by assigning service data as an instance of <code>DataManager</code> to the
+            <code>dataSource</code> property under the <code>ranges</code> of sheet.
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li><strong>Remote data binding</strong> : Bind spreadsheet ranges directly to remote data sources using the DataManager and dataSource properties. </li>
+            <li><strong>Multiple adaptor support</strong> : Connect to various backend services using built-in adaptors such as UrlAdaptor, ODataAdaptor, ODataV4Adaptor, WebApiAdaptor, and WebMethodAdaptor.</li>
+            <li><strong>Query-based data retrieval</strong> : Retrieve and shape remote data using Query operations such as column selection, filtering, sorting, and record limits.</li>
+            <li><strong>Dynamic data updates</strong> :  Refresh or replace datasource content dynamically using datasource assignment and the updateRange method for efficient bulk updates.</li>
+            <li><strong>Datasource synchronization</strong> : Track data modifications through the dataSourceChanged event, enabling integration with backend CRUD operations and business workflows.</li>
+        </ul>
+        <p>
+            Learn how to bind remote service data to the Spreadsheet using DataManager and configurable adaptors, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/data-binding">Data Binding</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/data-binding#remote-data">Remote Data Binding</a></li>
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+}
+
+<script>
+    function createdEvent() {
+        this.cellFormat({ fontWeight: 'bold', textAlign: 'center' }, 'A1:G1');
+    }
+</script>
+
+@*custom code start*@
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+@*custom code end*@
+
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Remote Data Binding - OData Integration Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Remote Data Binding Demo</h1>
+                }

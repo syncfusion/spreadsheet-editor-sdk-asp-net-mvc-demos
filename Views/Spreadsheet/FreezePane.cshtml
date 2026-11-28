@@ -1,0 +1,200 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").OpenUrl("FreezePaneOpen").SaveUrl("FreezePaneSave").Created("createdHandler").Sheets(sheet =>
+   {
+       sheet.Name("Gross Salary").FrozenRows(2).FrozenColumns(2).SelectedRange("C1").Ranges(ranges =>
+       {
+           ranges.DataSource((IEnumerable<object>)ViewData["freezePaneData"]).StartCell("A2").Add();
+       }).Rows(row =>{
+           row.Cells(cell => {
+               cell.Index(1).Value("Period").Style(new SpreadsheetCellStyle { FontSize = "12pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle }).Add();
+               cell.Index(3).Value("Total Gross Salary").Style(new SpreadsheetCellStyle { FontSize = "12pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle }).Add();
+           }).Add();
+           row.Cells(cell =>
+           {
+               cell.Index(2).Value("Basic Salary").Add();
+               cell.Value("Revised Basic Salary").Add();
+               cell.Value("DA").Add();
+               cell.Value("Revised DA").Add();
+               cell.Value("HRA").Add();
+               cell.Value("Revised HRA").Add();
+               cell.Value("Conveyance Allowance").Add();
+               cell.Value("Revised Conveyance Allowance").Add();
+               cell.Value("Medical Expenses").Add();
+               cell.Value("Revised Medical Expenses").Add();
+               cell.Value("Special Allowance").Add();
+               cell.Value("Revised Spcial Allowance").Add();
+               cell.Value("Total Gross Salary").Add();
+               cell.Value("Revised Total Gross Salary").Add();
+           }).Add();
+           row.Index(26).Cells(cell => {
+               cell.Index(13).Value("Total Amount").Style(new SpreadsheetCellStyle { FontSize = "12pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle }).Add();
+               cell.Formula("=SUM(O4:O26)").Style(new SpreadsheetCellStyle { FontSize = "12pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle }).Add();
+               cell.Formula("=SUM(P4:P26)").Style(new SpreadsheetCellStyle { FontSize = "12pt", FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, VerticalAlign = VerticalAlign.Middle }).Add();
+           }).Add();
+       }).Columns(column => {
+           column.Width(80).Add();
+           column.Width(80).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(80).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+           column.Width(100).Add();
+       }).Add();
+   }).Render()
+    </div>
+}
+
+@section Meta{
+    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Freeze Panes demo. Keep rows and columns visible while scrolling using Excel-like frozen panes in Syncfusion's spreadsheet editor." />
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Freeze Panes Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like freeze panes functionality to lock rows and columns while scrolling large datasets.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/freezepane",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Freeze Panes - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/freezepane",
+      "description": "Online demo illustrating Excel-like freeze panes for rows and columns in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Freeze Panes"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates the <code>Spreadsheet</code> freeze pane feature by applying frozen rows and columns with the Gross Salary scenario as an example. In this sample, you can see the frozen rows/columns that are visible while scrolling the sheet content vertically/horizontally.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            Freeze Panes helps you to keep particular rows or columns visible when scrolling the sheet content in the spreadsheet. You can specify the number of frozen rows and columns using <code>frozenRows</code> and <code>frozenColumns</code> properties inside the <code>Sheet</code> property.
+        </p>
+        <p>
+            In this sample, the first 2 rows and columns are frozen using the <code>frozenRows</code> and <code>frozenColumns</code> properties.
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li><strong>Freeze panes</strong> - Keep important rows and columns visible while scrolling through large worksheets for easier data navigation.</li>
+            <li><strong>Frozen rows</strong> - Retain header rows at the top of the worksheet using the frozenRows property.</li>
+            <li><strong>Frozen columns</strong> -  Keep key columns visible during horizontal scrolling using the frozenColumns property.</li>
+        </ul>
+        <p>
+            Learn how to freeze rows and columns so they stay visible while scrolling, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Link</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/freeze-pane">Freeze Panes</a></li>                        
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+}
+
+<script>
+    function createdHandler() {
+        this.wrap("C2:P2");
+        this.merge('A1:B1');
+        this.merge('C1:P1');
+        this.cellFormat({ backgroundColor: '#4e4ee6', color: '#FFFFF4', fontSize: '12pt', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }, 'A1:P2');
+        this.cellFormat({ backgroundColor: '#4e4ee6', color: '#FFFFF4' }, 'A3:B26');
+        this.numberFormat('$#,##0.00', 'C2:P26');
+        this.numberFormat('$#,##0.00', 'O27:P27');
+    }
+</script>
+
+@*custom code start*@
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+@*custom code end*@
+
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Freeze Panes - Excel-like Row & Column Locking Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet  - Freeze Panes Demo</h1>
+                }

@@ -1,0 +1,202 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").ShowRibbon(false).ShowFormulaBar(false).Created("createdEvent").Sheets(sheet =>
+        {
+            sheet.Name("Restaurant Invoice").SelectedRange("E17").Ranges(ranges =>
+            {
+                ranges.DataSource((IEnumerable<object>)ViewData["numberFormatData"]).StartCell("A3").Add();
+            }).Rows(row =>{
+                row.Height(30).Cells(cell =>{
+                    cell.Value("Customer Name").Add();
+                    cell.Value("Cristi Espinos").Add();
+                    cell.Index(3).Value("Waiter Name").Add();
+                    cell.Value("Raye Whines").Add();
+                }).Add();
+                row.Height(30).Cells(cell =>{
+                    cell.Value("Table No.").Add();
+                    cell.Value("8").Add();
+                    cell.Index(3).Value("Date").Add();
+                    cell.Value("5-7-2019").Add();
+                }).Add();
+                row.Index(14).Cells(cell =>{
+                    cell.Index(1).Value("Subtotal:").Add();
+                    cell.Index(4).Formula("=SUBTOTAL(9,E4:E14)").Format("$#,##0.00").Add();
+                }).Add();
+                row.Cells(cell =>{
+                    cell.Index(1).Value("Discount (8%):").Add();
+                    cell.Index(4).Formula("=PRODUCT(8,E15)/100").Format("$#,##0.00").Add();
+                }).Add();
+                row.Cells(cell =>{
+                    cell.Index(1).Value("Total Amount:").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                    cell.Index(4).Formula("=SUM(E15-E16)").Format("$#,##0.00").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold }).Add();
+                }).Add();
+        }).Columns(column =>
+       {
+           column.Width(120).Add();
+           column.Width(180).Add();
+           column.Width(100).Add();
+           column.Width(120).Add();
+           column.Width(120).Add();
+       }).Add();
+    }).Render()
+  </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Number Formatting demo. Apply Excel-like currency, custom, and conditional number formats using Syncfusion's spreadsheet editor."/>
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Number Formatting Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like number formatting with currency, custom formats, and conditional number styling.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/numberformatting",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Number Formatting - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/numberformatting",
+      "description": "Online demo illustrating Excel-like currency, custom, and conditional number formatting in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Number Formatting"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates number formatting feature with a restaurant invoice.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            In this demo, number formatting is applied to both individual cells and ranges of cells using
+            the <code>format</code> property and the <code>numberFormat</code> method.
+        </p>
+        <p>
+            In the Amount column, custom number formatting is used to highlight values less than 350 and greater than 350 with red and blue colors respectively.
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li>
+                <strong>Built-in number formats</strong> - Format values as numbers, currency, accounting, percentage, dates, times, fractions, scientific notation, and text for improved readability.
+            </li>
+            <li>
+                <strong>Custom number formatting</strong> - Create custom format patterns to control how data is displayed based on specific business and reporting requirements.
+            </li>
+            <li>
+                <strong>Culture-aware formatting </strong> - Support locale-specific date, time, currency, accounting, decimal, and thousands-separator formats for global applications.
+            </li>
+        </ul>
+        <p>
+            Learn how to apply built-in and custom number formats to cells and ranges, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#number-formatting">Number Formatting</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#custom-number-formatting">Custom Number Formatting</a></li>
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+}
+
+<script>
+    function createdEvent() {
+        // Applies cell and number formatting to specified range of the active sheet
+        this.cellFormat({ fontWeight: 'bold' }, 'A1:E2');
+        this.cellFormat({ textAlign: 'center', fontWeight: 'bold' }, 'A3:E3');
+        this.cellFormat({ textAlign: 'center' }, 'A4:A14');
+        this.cellFormat({ textAlign: 'center' }, 'C4:C14');
+        this.cellFormat({ backgroundColor: '#F9FBE7' }, 'A4:E15');
+        this.cellFormat({ backgroundColor: '#1E88E5', color: '#F5F5F5' }, 'A1:E2');
+        this.cellFormat({ backgroundColor: '#BBDEFB' }, 'A3:E3');
+        this.cellFormat({ backgroundColor: '#B3E5FC' }, 'A15:E17');
+        // Apply format to the specified range in the active sheet.
+        this.numberFormat('$#,##0.00', 'D4:E14');
+        this.numberFormat('$#,##0.00', 'E15:E17');
+        this.numberFormat('[Red][<=350]$#,##0.00;[Blue][>350]$#,##0.00', 'E4:E14');
+    }
+</script>
+
+@*custom code start*@
+<style>
+.control-section {
+    height: calc(100vh - 230px);
+    min-height: 550px;
+}
+#sb-content .e-spreadsheet .e-tab .e-tab-text {
+    display: inherit;
+}
+</style>
+@*custom code end*@
+
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Number Formatting - Excel-like Currency & Custom Formats Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Number Formatting Demo</h1>
+                }

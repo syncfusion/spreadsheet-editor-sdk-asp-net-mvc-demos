@@ -1,0 +1,247 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").Created("createdHandler").OpenUrl("NotesOpen").SaveUrl("NotesSave").Sheets(sheet =>
+        {
+        sheet.Name("Cart").Ranges(ranges =>
+        {
+        ranges.DataSource(ViewData["dataSource"]).StartCell("B3").Add();
+        }).Rows(row =>
+        {
+        row.Cells(cell =>
+        {
+        cell.RowSpan(2).ColSpan(6).Value("Shopping Cart").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center, FontSize = "20pt", BackgroundColor = "#279377", VerticalAlign = VerticalAlign.Middle, Color = "#ffffff" }).Add();
+        }).Add();
+        row.Index(2).Cells(cell =>
+        {
+        cell.Value("Product ID").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        cell.Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        cell.Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        cell.Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        cell.Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        cell.Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, TextAlign = TextAlign.Center }).Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("101").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("102").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("103").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("104").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("105").Add();
+
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("106").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("107").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("108").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Value("109").Add();
+        }).Add();
+        row.Cells(cell =>
+        {
+        cell.Index(4).Value("Total Amount").Style(new SpreadsheetCellStyle() { Border = "1px solid #A6A6A6", FontWeight = FontWeight.Bold, VerticalAlign = VerticalAlign.Middle, TextAlign = TextAlign.Center }).Add();
+        cell.Formula("=Sum(F4:F12)").Format("$#,##0.00").Style(new SpreadsheetCellStyle() { FontWeight = FontWeight.Bold, VerticalAlign = VerticalAlign.Middle, TextAlign = TextAlign.Right, Border = "1px solid #A6A6A6" }).Add();
+        }).Add();
+        }).Columns(column =>
+        {
+        column.Width(88).Add();
+        column.Width(120).Add();
+        column.Width(100).Add();
+        column.Width(100).Add();
+        column.Width(100).Add();
+        column.Width(110).Add();
+        }).Add();
+
+        }).Render()
+    </div>
+}
+
+@section Meta{
+    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Notes demo. Add Excel-like notes to cells for quick annotations and hover-based insights using Syncfusion's spreadsheet editor." />
+    
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Notes Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like notes for adding lightweight cell annotations and hover-based insights.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/notes",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Notes - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/notes",
+      "description": "Online demo illustrating Excel-like notes and hover-based cell annotations in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Notes"
+        }
+      ]
+    }
+    </script>
+}
+@section ActionDescription{
+    <div id="action-description">
+        <p>
+            This sample demonstrates the <b>Notes</b> feature using the shopping cart scenario as an example. When you hover your mouse over the red indicator in the right corner of the cell, any note attached to the cell will be displayed.
+        </p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>
+        The <b>Notes</b> feature lets you add annotations to cells while reviewing a worksheet. When a cell contains a
+        note, a red indicator appears in the corner. Hover over the indicator to view the note. You can enable or disable notes
+        using the <code>enableNotes</code> property; by default, it's enabled.
+    </p>
+    <p>
+        Notes can be added directly to cells using the context menu, the ribbon, or programmatically using the <code>updateCell</code> method. You can perform the following actions:
+    </p>
+    <ul>
+        <li><b>Add Note</b> - Create a new note for a cell to provide feedback or context.</li>
+        <li><b>Edit Note</b> - Update the text of an existing note to keep information accurate.</li>
+        <li><b>Delete Note</b> - Remove a note when it's no longer needed.</li>
+        <li><b>Show/Hide Note</b> - Toggle the visibility of the note on the selected cell.</li>
+        <li><b>Previous Note</b> - Navigate to the previous note in the workbook.</li>
+        <li><b>Next Note</b> - Navigate to the next note in the workbook.</li>
+        <li><b>Show All Notes</b> - Display all notes in the worksheet for a comprehensive view.</li>
+    </ul>
+    <p>The following keyboard shortcuts apply to the <b>Notes</b> feature:</p>
+    <ul>
+        <li><kbd>Shift</kbd> + <kbd>F2</kbd> - Add a note to the current cell.</li>
+        <li><kbd>Esc</kbd> - Save and close the note only if the <code>isVisible</code> property is set to <code>false</code>.</li>
+    </ul>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li><b>Cell annotations and feedback</b> - Add notes to cells to provide review feedback and contextual information.</li>
+        <li><b>Note management</b> - Create, edit, delete, and update notes using the ribbon, context menu, keyboard shortcuts, or programmatic APIs.</li>
+        <li><b>Note navigation</b> - Quickly move between notes across worksheets using Previous Note and Next Note commands during document review.</li>
+        <li><b>Flexible note visibility</b> - Show, hide, or display all notes in a worksheet to improve accessibility and streamline review workflows.</li>
+        <li><b>Import, export, and persistence</b> - Preserve notes when opening and saving supported Excel workbook formats, ensuring annotations remain available across sessions.</li>
+    </ul>
+    <p>
+        Learn how to add, edit, and navigate cell notes to annotate a worksheet during review, as demonstrated in this sample.
+    </p>
+    <p><strong>Documentation Links</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/notes">Notes</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/notes#adding-a-note">Adding a note</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/notes#editing-a-note">Editing a note</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/notes#disabling-notes">Disabling notes</a></li>
+    </ul>
+    <p><strong>More Resource</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+    </ul>
+    </div>
+}
+
+<script>
+    function createdHandler() {
+        this.numberFormat('$#,##0.00', 'F4:F12');
+        this.numberFormat('$###', 'E4:E12');
+        this.freezePanes(3, 0);
+        this.cellFormat({ textAlign: 'left' }, 'A4:A12');
+        this.updateCell({ values: 'Coffee Maker', notes: 'This product has been the most profitable this month.' }, "B4");
+        this.updateCell({ values: 'Apple Pencil', notes: 'This product has had the lowest sales in terms of quantity this month.' }, "B5");
+        this.updateCell({ values: 'Juicer', notes: 'This product has been the least profitable this month.' }, "B6");
+        this.updateCell({ values: 'Tea Kettle', notes: 'This product has had the highest sales in terms of quantity this month.' }, "B8");
+    }
+</script>
+
+@*custom code start*@
+
+<style>
+    .key-class {
+        display: inline-block;
+        width: 130px;
+    }
+
+    .control-section {
+        height: calc(100vh - 230px);
+        min-height: 550px;
+    }
+</style>
+
+@*custom code end*@
+@section Title{
+    <title>ASP.NET MVC Spreadsheet Notes - Excel-like Cell Annotations Demo | Syncfusion </title>
+}
+@section Header{
+    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Notes Demo</h1>
+}

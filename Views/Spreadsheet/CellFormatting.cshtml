@@ -1,0 +1,386 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+<div class="control-section">
+    @Html.EJS().Spreadsheet("spreadsheet").ShowRibbon(false).ShowFormulaBar(false).Created("createdHandler").BeforeCellRender("beforeCellRender").Sheets(sheet =>
+    {
+    sheet.Name("Order Details").ShowGridLines(false).Ranges(ranges =>
+    {
+        ranges.DataSource((IEnumerable<object>)ViewData["orderDetails"]).Add();
+        }).Rows(row =>{
+        row.Height(36).Cells(cell =>{
+            cell.Value("Order ID").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Right }).Add();
+            cell.Value("Customer Name").Style(new SpreadsheetCellStyle() { TextIndent = "2pt" }).Add();
+            cell.Value("Ordered Products").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Center }).Add();
+            cell.Value("Order Date").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Right }).Add();
+            cell.Value("Address").Style(new SpreadsheetCellStyle() { TextIndent = "2pt" }).Add();
+            cell.Value("Country").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Center }).Add();
+            cell.Value("Status").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Center }).Add();
+            cell.Value("Order Notes").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Center }).Add();
+            cell.Value("Freight").Style(new SpreadsheetCellStyle() { TextAlign = TextAlign.Right }).Add();
+        }).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Cells(cell =>
+        {
+            cell.Index(2).RichText(new List<Syncfusion.EJ2.Spreadsheet.RichText> {
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="Energy Supplement C" },
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="6", Style = new SpreadsheetCellStyle() { VerticalAlign = VerticalAlign.Sub }},
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="H" },
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="12", Style = new SpreadsheetCellStyle() { VerticalAlign = VerticalAlign.Sub }},
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="O" },
+                new Syncfusion.EJ2.Spreadsheet.RichText() { Text ="6", Style = new SpreadsheetCellStyle() { VerticalAlign = VerticalAlign.Sub }},
+            }).Add();
+        }).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        row.Height(42).Add();
+        }).Columns(column => {
+            column.Width(70).Add();
+            column.Width(126).Add();
+            column.Width(172).Add();
+            column.Width(90).Add();
+            column.Width(238).Add();
+            column.Width(82).Add();
+            column.Width(80).Add();
+            column.Width(249).Add();
+            column.Width(80).Add();
+        }).Add();
+     }).Render()
+</div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Cell Formatting demo. 
+                    Apply Excel-like text, number, and conditional cell styles using formatting APIs in Syncfusion's spreadsheet editor."/>
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "SoftwareApplication",
+      "name": "ASP.NET MVC Spreadsheet Cell Formatting Demo",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "Any",
+      "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like cell formatting with text styles, number formats, borders, and conditional styling.",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/cellformatting",
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Syncfusion",
+        "url": "https://www.syncfusion.com"
+      }
+    }
+    </script>
+
+    <!-- WebPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "WebPage",
+      "name": "ASP.NET MVC Spreadsheet Cell Formatting - Online Demo",
+      "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/cellformatting",
+      "description": "Online demo illustrating Excel-like cell formatting and styling features in the ASP.NET MVC Spreadsheet component.",
+      "isPartOf": {
+        "@@type": "WebSite",
+        "name": "Syncfusion Document Solutions",
+        "url": "https://document.syncfusion.com/"
+      }
+    }
+    </script>
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Cell Formatting"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+<div id="action-description">
+    <p>
+        This sample demonstrates the <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet">Spreadsheet</a> cell formatting feature by applying different styles to a range of cells.
+    </p>
+</div>
+}
+@section Description{
+    <div id="description">
+        <p>
+            Cell formatting allows you to highlight cell data that appears in the Spreadsheet. It can be enabled
+            or disabled using the <a target="_blank" href="https://help.syncfusion.com/cr/cref_files/aspnetmvc-js2/Syncfusion.EJ2~Syncfusion.EJ2.Spreadsheet.Spreadsheet~AllowCellFormatting.html" aria-label="allowCellFormatting">allowCellFormatting<span class="sr-only">opens in a new tab</span></a> property.
+        </p>
+        <p>
+            In this sample, gridlines are hidden using the showGridLines property and the styles are
+            applied using the <a target="_blank" href="https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Spreadsheet.SpreadsheetCellStyle.html" aria-label="style">style<span class="sr-only">opens in a new tab</span></a> property
+            and <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/#cellformat" aria-label="cellFormat">cellFormat<span class="sr-only">opens in a new tab</span></a> method.
+        </p>
+        <p>
+            Additionally, <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/#richtext">rich text</a> formatting
+            like subscript and superscript are applied to emphasize parts of the data, improving readability and presentation.
+        </p>
+        <p>
+            To improve performance, <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#suspendrefresh">suspendRefresh</a> method
+            is invoked before applying formatting, which temporarily pauses UI rendering while updates are made.
+            After all formatting is completed, <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/spreadsheet/index-default#resumerefresh">resumeRefresh</a> method
+            is invoked to render all changes at once, ensuring smoother performance.
+        </p>
+        <p><strong>Key Features</strong></p>
+        <ul>
+            <li>
+                <strong>Cell formatting</strong> - Apply visual styles to cells and ranges to improve data presentation and
+                readability.
+            </li>
+            <li>
+                <strong>Text formatting</strong> - Customize fonts, colors, alignment, indentation, and text decorations for worksheet content.
+            </li>
+            <li>
+                <strong>Border customization</strong> - Add and customize cell borders to organize and highlight worksheet data.
+            </li>
+            <li>
+                <strong>Rich text support</strong> - Apply different font properties like bold, italic, underline, subscript and superscript rich text formatting within cell content.
+            </li>
+            <li>
+                <strong>Range formatting</strong> - Apply consistent formatting across multiple cells and ranges efficiently.
+            </li>
+        </ul>
+        <p>
+            Learn how to apply styles, borders, and rich text formatting to cells, as demonstrated in this sample.
+        </p>
+        <p><strong>Documentation Links</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#text-and-cell-formatting">Cell Formatting</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/formatting#rich-text-formatting">Rich Text Formatting</a></li>
+            <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/suspend-resume">Suspend and Resume UI Refresh</a></li>
+
+        </ul>
+        <p><strong>More Resource</strong></p>
+        <ul>
+            <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+        </ul>
+    </div>
+    }
+
+    <script>
+        function createdHandler() {
+            // Temporarily suspends UI rendering to batch model updates for better performance.
+            this.suspendRefresh();
+            //Applying cell formatting dynamically using cellFormat method.
+            this.cellFormat({ fontWeight: 'bold', backgroundColor: '#4b5366', color: '#ffffff', fontSize: '12pt' }, 'A1:I1');
+            this.cellFormat({ fontWeight: 'bold', textIndent: '2pt' }, 'B2:B16');
+            this.cellFormat({ fontStyle: 'italic', textIndent: '2pt' }, 'E2:E16');
+            this.cellFormat({ textAlign: 'center', fontWeight: 'bold' }, 'G2:G16');
+            this.cellFormat({ textAlign: 'center'}, 'H2:H16');
+            this.cellFormat({ fontFamily: 'Helvetica New', verticalAlign: 'middle' }, 'A1:I16');
+            //Applying border to a range
+            this.setBorder({ border: '1px solid #e0e0e0' }, 'A1:I16', 'Outer');
+            this.setBorder({ border: '1px solid #e0e0e0' }, 'A2:I15', 'Horizontal');
+            // Applying a short date format to a range.
+            this.numberFormat('m/d/yyyy', 'D2:D16');
+            // Applying currency format to a range.
+            this.numberFormat('$#,##0.00', 'I2:I16');
+            // Applying subscript and superscript format.
+            this.updateCell({ richText: [
+                    { text: 'Mineral Water H' },
+                    { text: '2', style: { verticalAlign: 'sub' } },
+                    { text: 'O' }
+                ] }, 'C2');
+            this.updateCell({ richText: [
+                    { text: 'Refrigerant Gas CO' },
+                    { text: '2', style: { verticalAlign: 'sub' } }
+                ] }, 'C6');
+            this.updateCell({ richText: [
+                    { text: 'Water Purifier H' },
+                    { text: '2', style: { verticalAlign: 'sub' } },
+                    { text: 'O System' }
+                ] }, 'C10');
+            this.updateCell({ richText: [
+                    { text: 'n' },
+                    { text: 'o', style: { verticalAlign: 'super' } },
+                    { text: ' 59 rue de l Abbaye' },
+                    { text: ', Reims 51100' }
+                ] }, 'E2');
+            this.updateCell({ richText: [
+                    { text: '2' },
+                    { text: 'e', style: { verticalAlign: 'super' } },
+                    { text: ' rue du Commerce' },
+                    { text: ', Lyon 69004'}
+                ] }, 'E5');
+            this.updateCell({ richText: [
+                    { text: '6' },
+                    { text: 'th', style: { verticalAlign: 'super' } },
+                    { text: ' street, Kirchgasse' },
+                    { text: ', Graz 8010'}
+                ] }, 'E7');
+            this.updateCell({ richText: [
+                    { text: '22' },
+                    { text: 'nd', style: { verticalAlign: 'super' } },
+                    { text: ' Carrera con Ave. Carlos Soublette' },
+                    { text: ', San Cristóbal 5022'}
+                ] }, 'E11');
+            this.updateCell({ richText: [
+                    { text: '101 4' },
+                    { text: 'th', style: { verticalAlign: 'super' } },
+                    { text: ' Street, San Francisco' },
+                    { text: ', Albuquerque 87110'}
+                ] }, 'E16');
+            this.updateCell({ richText: [
+                    { text: 'Quality Checked', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Signed by Customer', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H2');
+            this.updateCell({ richText: [
+                    { text: 'Packed Securely', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Customer Confirmed', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H3');
+            this.updateCell({ richText: [
+                    { text: 'Tracking Active', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Express Delivery', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H4');
+            this.updateCell({ richText: [
+                    { text: 'Delivery Verified', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Received On Time', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H5');
+            this.updateCell({ richText: [
+                    { text: 'Shipment Processed', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Route Confirmed', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H6');
+            this.updateCell({ richText: [
+                    { text: 'Return Requested', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Refund Approved', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H7');
+            this.updateCell({ richText: [
+                    { text: 'Awaiting Dispatch', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Inventory Reserved', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H8');
+            this.updateCell({ richText: [
+                    { text: 'Quality Checked', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Signature Required', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H9');
+            this.updateCell({ richText: [
+                    { text: 'Tracking Active', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Scheduled Delivery', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H10');
+            this.updateCell({ richText: [
+                    { text: 'Package Delivered', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Customer Verified', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H11');
+            this.updateCell({ richText: [
+                    { text: 'Refund Initiated', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Case Closed', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H12');
+            this.updateCell({ richText: [
+                    { text: 'Awaiting Processing', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Stock Allocation', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H13');
+            this.updateCell({ richText: [
+                    { text: 'Inspection Passed', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Customer Approved', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H14');
+            this.updateCell({ richText: [
+                    { text: 'Order Packed', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Carrier Assigned', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H15');
+            this.updateCell({ richText: [
+                    { text: 'Delivered Successfully', style: { fontWeight: 'bold', color: '#1F4E79' } },
+                    { text: ' | ', style: { color: '#808080' } },
+                    { text: 'Signature Captured', style: { fontStyle: 'italic', color: '#2E8B57' } }
+                ] }, 'H16');
+            // Resumes rendering and applies all queued UI updates at once.
+            this.resumeRefresh();
+        }
+
+        function beforeCellRender(args) {
+            if (this.activeSheetIndex === 0 && this.sheets[this.activeSheetIndex].name === 'Order Details') {
+                if (args.cell && args.cell.value) {
+                    // Applying cell formatting before rendering the particular cell
+                    switch (args.cell.value) {
+                        case 'Delivered':
+                            this.cellFormat({ color: '#10c469', textDecoration: 'line-through' }, args.address);
+                            break;
+                        case 'Shipped':
+                            this.cellFormat({ color: '#62c9e8' }, args.address);
+                            break;
+                        case 'Pending':
+                            this.cellFormat({ color: '#FFC107', textDecoration: 'underline' }, args.address);
+                            break;
+                        case 'Cancelled':
+                            this.cellFormat({ color: '#ff5b5b' }, args.address);
+                            break;
+                    }
+                }
+            }
+        }
+    </script>
+
+    @*custom code start*@
+    <style>
+        .control-section {
+            height: calc(100vh - 230px);
+            min-height: 550px;
+        }
+
+        #sb-content .e-spreadsheet .e-tab .e-tab-text {
+            display: inherit;
+        }
+    </style>
+    @*custom code end*@
+
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Cell Formatting - Excel-like Styling Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet - Cell Formatting Demo</h1>
+                }

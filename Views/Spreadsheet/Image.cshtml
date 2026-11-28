@@ -1,0 +1,228 @@
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Spreadsheet
+
+@section ControlsSection{
+    <div class="control-section">
+        @Html.EJS().Spreadsheet("spreadsheet").Created("createdHandler").ShowFormulaBar(false).ShowRibbon(false).OpenUrl("ImageOpen").SaveUrl("ImageSave").Sheets(sheet =>
+   {
+	   sheet.Name("Weekly Diet Planner").SelectedRange("B4").ShowGridLines(false).Rows(row =>
+	   {
+		   row.Height(20).Add();
+		   row.Height(150).Cells(cell =>
+		   {
+			   cell.Index(1).Image(new List<Image> { new Image() { Src = (string)ViewData["Base64ImageUrl"],
+				   Height = 149, Width = 907, Left = 20, Top = 20 } }).Add();
+		   }).Add();
+		   row.Height(20).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("Weekly Diet Planner").Add();
+		   }).Add();
+		   row.Height(20).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(2).Value("BREAKFAST").Add();
+			   cell.Value("LUNCH").Add();
+			   cell.Value("DINNER").Add();
+			   cell.Value("SNACKS").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("S").Add();
+			   cell.Value("Bacon, Eggs, and Toast").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("M").Add();
+			   cell.Value("Strawberry Waffles").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("T").Add();
+			   cell.Value("Pancakes and Maple Syrup").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("W").Add();
+			   cell.Value("Sausage and Egg Sandwich").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("T").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("F").Add();
+		   }).Add();
+		   row.Height(50).Cells(cell =>
+		   {
+			   cell.Index(1).Value("S").Add();
+		   }).Add();
+	   }).Columns(column =>
+	   {
+		   column.Width(20).Add();
+		   column.Width(100).Add();
+		   column.Width(208).Add();
+		   column.Width(200).Add();
+		   column.Width(200).Add();
+		   column.Width(200).Add();
+	   }).Add();
+   }).Render()
+    </div>
+}
+
+@section Meta{
+                    <meta name="description" content="Explore the ASP.NET MVC Spreadsheet Image demo. Insert, resize, and reposition Excel-like images within spreadsheet cells using Syncfusion's spreadsheet editor."/>
+	
+	<!-- SoftwareApplication Schema -->
+	<script type="application/ld+json">
+	{
+	  "@@context": "https://schema.org",
+	  "@@type": "SoftwareApplication",
+	  "name": "ASP.NET MVC Spreadsheet Image Demo",
+	  "applicationCategory": "WebApplication",
+	  "operatingSystem": "Any",
+	  "description": "ASP.NET MVC Spreadsheet demo showcasing Excel-like image insertion, resizing, and positioning within spreadsheet cells.",
+	  "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/image",
+	  "publisher": {
+	    "@@type": "Organization",
+	    "name": "Syncfusion",
+	    "url": "https://www.syncfusion.com"
+	  }
+	}
+	</script>
+
+	<!-- WebPage Schema -->
+	<script type="application/ld+json">
+	{
+	  "@@context": "https://schema.org",
+	  "@@type": "WebPage",
+	  "name": "ASP.NET MVC Spreadsheet Images - Online Demo",
+	  "url": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/image",
+	  "description": "Online demo illustrating Excel-like image insertion and manipulation in the ASP.NET MVC Spreadsheet component.",
+	  "isPartOf": {
+	    "@@type": "WebSite",
+	    "name": "Syncfusion Document Solutions",
+	    "url": "https://document.syncfusion.com/"
+	  }
+	}
+	</script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://document.syncfusion.com/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Spreadsheet Editor",
+          "item": "https://document.syncfusion.com/spreadsheet-editor/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "ASP.NET MVC",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 4,
+          "name": "Spreadsheet",
+          "item": "https://document.syncfusion.com/demos/spreadsheet-editor/asp-net-mvc/spreadsheet/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 5,
+          "name": "Image"
+        }
+      ]
+    }
+    </script>
+                }
+@section ActionDescription{
+    <div id="action-description">
+		<p>
+			This sample explains about the image feature by using weekly diet planner as an example. You can change the height and width of the picture by resizing and move it to another position by drag and drop.
+		</p>
+    </div>
+}
+@section Description{
+	<div id="description">
+		<p>
+			In this demo, the image has been inserted in the specific cell position by using the <code>image</code> property in the cell object. You can also insert an image by using the <code>insertImage</code> method.
+			To enable or disable this feature use the <code>allowImage</code> property in Spreadsheet.
+		</p>
+    	<p>
+        This sample is configured with import and export options. Use <b>Ctrl + O</b> to open an excel file and <b>Ctrl + S</b> to save an excel file with a picture.
+    </p>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li>
+            <strong>Insert images</strong> - Add images to worksheets using the image property or programmatically through the insertImage method.
+        </li>
+        <li>
+            <strong>Image positioning</strong> -  Place images at specific cell locations to visually enrich worksheet data and layouts.
+        </li>
+        <li>
+            <strong>Image resizing and customization</strong> - Adjust image dimensions and position to fit different worksheet designs and presentation requirements.
+        </li>
+        <li>
+            <strong>Image management</strong> - Select, deselect, and remove images as needed to maintain and update spreadsheet content.
+        </li>
+    </ul>
+    <p>
+        Learn how to insert, resize, and reposition images within spreadsheet cells, as demonstrated in this sample.
+    </p>
+    <p><strong>Documentation Links</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/illustrations#image">Image</a></li>
+        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/asp-net-mvc/illustrations#image-customization">Image Customization</a></li>
+    </ul>
+    <p><strong>More Resource</strong></p>
+    <ul>
+        <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/asp-net-mvc-spreadsheet-editor">ASP.NET MVC Spreadsheet Editor Overview</a></li>
+    </ul>
+	</div>
+}
+
+<script>
+	//Application level customization
+    function createdHandler() {
+            this.merge('B2:F2');
+            this.merge('B4:F4');
+            this.cellFormat({ fontSize: '28pt', fontFamily: 'Arial', color: '#3a3838', verticalAlign: 'middle', textAlign: 'center' }, 'B4');
+            this.cellFormat({ fontSize: '16pt', fontFamily: 'Calibri', color: '#757171', verticalAlign: 'middle' }, 'B6:F6');
+            this.cellFormat({ fontSize: '14pt', fontFamily: 'Calibri', color: '#757171', verticalAlign: 'middle', textAlign: 'center' }, 'B7:B13');
+			this.cellFormat({ fontSize: '14pt', color: '#000000', verticalAlign: 'middle' }, 'C7:F13');
+		    this.setBorder({ border: '1px solid #e0e0e0' }, 'B7:F13', 'Horizontal');
+            }
+</script>
+
+@*custom code start*@
+
+<style>
+    .control-section {
+        height: calc(100vh - 230px);
+		min-height: 550px;
+    }
+
+    #sb-content .e-spreadsheet .e-tab .e-tab-text {
+        display: inherit;
+    }
+</style>
+
+@*custom code end*@
+@section Title{
+                    <title>ASP.NET MVC Spreadsheet Image - Excel-like Image Insertion Demo | Syncfusion </title> 
+                }
+@section Header{
+                    <h1 class='sb-sample-text'>ASP.NET MVC Spreadsheet Image - Insertion Demo</h1>
+                }
